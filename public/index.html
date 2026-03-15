@@ -5,16 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Gemini AI Chatbot</title>
   <link rel="stylesheet" href="style.css"/>
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-  <div class="container">
-    <h1>Gemini AI Chatbot</h1>
-    <div id="chat-box" class="chat-box"></div>
-    <form id="chat-form">
-      <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" required />
-      <button type="submit">Send</button>
-    </form>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon"><i data-lucide="library"></i></div>
+        <span class="logo-text">LibPortal</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active">Beranda</a>
+        <a href="#">Katalog</a>
+        <a href="#">Pinjaman Saya</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn"><i data-lucide="bookmark"></i></button>
+        <button class="profile-btn"><i data-lucide="user"></i> Profil</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Temukan Jendela Dunia di Genggaman Anda.</h1>
+        <p>Akses ribuan koleksi buku digital dan fisik dengan bantuan asisten AI cerdas kami.</p>
+        
+        <div class="search-bar">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="book-search" placeholder="Cari judul, penulis, atau kategori..." />
+        </div>
+      </div>
+      <div class="hero-decoration-1"></div>
+      <div class="hero-decoration-2"></div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog">
+      <div class="catalog-header">
+        <h2><i data-lucide="book" class="text-indigo"></i> Koleksi Terbaru</h2>
+        <div class="tags">
+          <button class="tag active">Semua</button>
+          <button class="tag">Fiksi</button>
+          <button class="tag">Fantasi</button>
+          <button class="tag">Self-Help</button>
+        </div>
+      </div>
+      
+      <div id="book-grid" class="book-grid">
+        <!-- Books will be injected here by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2024 LibPortal. Dikembangkan dengan ❤️ oleh Gemini.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Chat Widget -->
+  <div class="chat-widget">
+    <!-- Chat Window (Hidden by default) -->
+    <div id="chat-window" class="chat-window hidden">
+      <div class="chat-header">
+        <div class="chat-title"><i data-lucide="sparkles"></i> AI Librarian</div>
+        <button id="close-chat"><i data-lucide="x"></i></button>
+      </div>
+      <div id="chat-box" class="chat-box"></div>
+      <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Tanya rekomendasi buku..." autocomplete="off" />
+        <button type="submit"><i data-lucide="send"></i></button>
+      </form>
+    </div>
+
+    <!-- Toggle Button -->
+    <button id="chat-toggle" class="chat-toggle-btn">
+      <i data-lucide="message-square"></i>
+      <span class="chat-label">Tanya AI Librarian</span>
+    </button>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
